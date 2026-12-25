@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        :root{--bg:#FAF9F5;--bg2:#F5F4ED;--card:#FFF;--sf:#F0EEE6;--sf2:#E8E6DC;--tx:#141413;--tx2:#5E5D59;--tx3:#87867F;--bd:#D1CFC5;--bd2:#E8E6DC;--ac:#D97757;--ac2:#C96442;--am:#D9A057;--sh:0 10px 34px rgba(20,20,19,.12);--glow:rgba(217,119,87,.14);
+        :root{--bg:#FAF8F3;--bg2:#F1EEE6;--card:#FFFFFF;--sf:#EDEAE0;--sf2:#E4E0D3;--tx:#141413;--tx2:#57554F;--tx3:#8A877E;--bd:#C9C5B8;--bd2:#E0DCD0;--ac:#D97757;--ac2:#C05F3E;--am:#C08A3E;--sh:0 10px 34px rgba(20,20,19,.12);--glow:rgba(217,119,87,.14);--glow2:rgba(217,119,87,.26);
             --serif:Charter,'Bitstream Charter',Cambria,Georgia,'Noto Serif SC','Songti SC','STSong','SimSun',serif;
             --mono:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',Consolas,'Courier New',monospace}
-        [data-theme=dark]{--bg:#262624;--bg2:#262624;--card:#30302E;--sf:#3D3D3A;--sf2:#3D3D3A;--tx:#FAF9F5;--tx2:#B0AEA5;--tx3:#B0AEA5;--bd:#3D3D3A;--bd2:#30302E;--ac:#D97757;--ac2:#D97757;--am:#D9A057;--sh:0 10px 34px rgba(0,0,0,.5);--glow:rgba(217,119,87,.16)}
+        [data-theme=dark]{--bg:#201F1D;--bg2:#262523;--card:#2F2E2B;--sf:#3B3936;--sf2:#4A4844;--tx:#FAF9F5;--tx2:#C6C3B9;--tx3:#8F8C82;--bd:#4E4C47;--bd2:#3E3C38;--ac:#E08A6C;--ac2:#E9987A;--am:#E3A85F;--sh:0 10px 34px rgba(0,0,0,.55);--glow:rgba(224,138,108,.18);--glow2:rgba(224,138,108,.30)}
         *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--bd) var(--bg2)}
         ::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:9px;border:3px solid var(--bg2)}::-webkit-scrollbar-thumb:hover{background:var(--ac)}
         html,body{height:100%}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;display:flex;flex-direction:column}
@@ -20,6 +20,10 @@
         button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 13px;border-radius:10px;font-size:13px}
         button:hover{border-color:var(--ac);color:var(--ac2);transform:translateY(-1px)}button:active{transform:none}
         button.primary{background:var(--ac2);border-color:var(--ac2);color:#fff}button.primary:hover{background:var(--ac);color:#fff}
+        #fold{background:transparent;border-color:var(--bd);color:var(--tx2)}
+        #fold:hover{background:var(--card);color:var(--tx)}
+        #theme{background:var(--glow);border-color:var(--ac);color:var(--tx)}
+        #theme:hover{background:var(--glow2)}
         :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
         #notice{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto;
             background:radial-gradient(1100px 560px at 18% -12%,var(--glow),transparent 60%),radial-gradient(900px 520px at 108% 4%,var(--sf2),transparent 55%),var(--bg)}
@@ -43,16 +47,17 @@
         #scroll{flex:1;overflow:auto;padding:14px 26px 46px;scroll-behavior:smooth;font-family:var(--serif);font-size:15px;line-height:1.75}
         #scroll h1,#scroll h2,#scroll h3{font-family:var(--serif)}
         #scroll h1{font-size:29px;margin:6px 0;letter-spacing:.3px}#scroll h2{font-size:22px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
-        #scroll blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ac);background:var(--sf);border-radius:0 10px 10px 0;color:var(--tx2);font-size:14px}
+        #scroll blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ac);background:var(--glow);border-radius:0 10px 10px 0;color:var(--tx2);font-size:14px}
         details{margin:10px 0;border:1px solid var(--bd2);border-radius:12px;background:var(--card);animation:rise .4s cubic-bezier(.2,.7,.3,1) both}
         summary{position:sticky;top:0;z-index:5;cursor:pointer;padding:10px 14px;background:var(--sf);border-radius:12px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;font-size:16px}
         summary::-webkit-details-marker{display:none}summary:before{content:"▸";color:var(--ac);transition:transform .15s}details[open] summary:before{transform:rotate(90deg)}
         summary small{color:var(--tx3);font-weight:400;font-size:11px;margin-left:auto;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif}
-        .note{margin:8px 14px;padding:8px 12px;border-left:3px solid var(--ac);background:var(--sf);border-radius:0 8px 8px 0;color:var(--tx2);font-size:13.5px}.note.warn{border-left-color:var(--am)}
+        .note{margin:8px 14px;padding:8px 12px;border-left:3px solid var(--ac);background:var(--glow);border-radius:0 8px 8px 0;color:var(--tx2);font-size:13.5px}.note.warn{border-left-color:var(--am)}
         table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
-        th{text-align:left;padding:8px 14px;font-size:12.5px;border-bottom:1px solid var(--bd);font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:.3px;color:var(--tx2)}
-        td{padding:7px 14px;border-bottom:1px solid var(--bd2);vertical-align:top}tr:hover td{background:var(--bg2)}
-        .sig{font-size:12.5px;cursor:copy;word-break:break-word}th{background:var(--sf)}.sig:hover{color:var(--ac2)}
+        details table{margin-top:3px}
+        th{text-align:left;padding:8px 14px;font-size:12.5px;border-bottom:1px solid var(--bd);font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:.3px;color:var(--tx3);background:transparent}
+        td{padding:7px 14px;border-bottom:1px solid var(--bd2);vertical-align:top}tr:hover td{background:var(--sf)}
+        .sig{font-size:12.5px;cursor:copy;word-break:break-word}.sig:hover{color:var(--ac2)}
         .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--bd);vertical-align:-2px}
         tr.flash td{animation:flash 1.5s}
         h2,details,tr{scroll-margin-top:14px}
@@ -80,7 +85,7 @@
     <header id="top">
         <div class="brand"><span class="dot"></span><div><h1>raylib 中文速查表</h1><p id="stats">v6.2</p></div></div>
         <div class="sw"><input id="q" placeholder="搜索函数 / 中文说明…（Ctrl+K）" autocomplete="off" aria-label="搜索"><div id="res"></div></div>
-        <div class="act"><button id="fold">全部折叠</button><button id="theme">☀️ 浅色模式</button></div>
+        <div class="act"><button id="fold">全部折叠</button><button id="theme"> 浅色模式</button></div>
     </header>
     <div id="lay"><nav id="side"></nav><div id="scroll"></div></div>
     <footer>内容来自 raylib_cheatsheet_zh.md · raylib quick reference card v6.2 · Copyright (c) 2013-2026 Ramon Santamaria (@raysan5) · 行为以 raylib.h 为准 · <a href="https://www.raylib.com/cheatsheet/cheatsheet.html" target="_blank" rel="noopener">英文原表</a> · 点击签名可复制</footer>
@@ -186,7 +191,7 @@
     R.addEventListener("click",e=>{const it=e.target.closest(".ri");if(it&&it.dataset.name){jump(it.dataset.name);R.style.display="none";}});
     document.addEventListener("click",e=>{if(!e.target.closest(".sw"))R.style.display="none";});
     document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#q").focus();}if(e.key==="Escape")R.style.display="none";});
-    function setTheme(t){document.documentElement.dataset.theme=t;$("#theme").textContent=t==="dark"?"☀️ 浅色模式":"🌙 深色模式";try{localStorage.setItem("rl-theme",t);}catch(e){}}
+    function setTheme(t){document.documentElement.dataset.theme=t;$("#theme").textContent=t==="dark"?" 浅色模式":" 深色模式";try{localStorage.setItem("rl-theme",t);}catch(e){}}
     $("#theme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
     function boot(d){DATA=d;buildIndex();renderDoc();$("#notice").style.display="none";$("#app").hidden=false;}
     function showNotice(){$("#notice").style.display="flex";}
