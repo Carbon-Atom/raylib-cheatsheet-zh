@@ -41,13 +41,13 @@ python -m http.server 8123
 
 ## 数据来源
 
-函数签名与原始英文注释来自 [raysan5/raylib](https://github.com/raysan5/raylib) 的 `src/raylib.h` 与官方速查表。中文译文为重新翻译，修正了此前社区译本中存在的机翻与"诗人化"问题（例如 `DrawRing` 曾译作"牵引环"、`MemFree` 译作"内部内存可用"、`.wav` 译作"瓦夫"等）。
+函数签名与原始英文注释来自 [raysan5/raylib](https://github.com/raysan5/raylib) 的 `src/raylib.h` 与官方速查表。中文译文为重新翻译。
 
 ## 致谢
 
 - [Ramon Santamaria (@raysan5)](https://github.com/raysan5) 与 raylib 社区
 - 此前社区译本（恒星联盟 Macky & HJQ）提供了最初的中文基础
-- Qwen4-MAX提供内容整理翻译和书写代码服务
+- Qwen4-MAX和Qwen3.8-MAX提供内容整理翻译和书写代码服务
 
 ## 许可证
 
