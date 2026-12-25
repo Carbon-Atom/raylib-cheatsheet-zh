@@ -200,7 +200,9 @@
     }
     $("#retry").addEventListener("click",()=>{ $("#notice").style.display="none"; load(6); });
     setTheme((()=>{try{return localStorage.getItem("rl-theme");}catch(e){return null;}})()||"dark");
-    (function(){
+    (async function(){
+        try{const r=await fetch(MD_URL+"?t="+Date.now(),{cache:"no-store"});
+            if(r.ok){const t=await r.text();const d=parseMD(t);if(valid(d)){tryLoad(t);return;}}}catch(e){}
         let cached=null;try{cached=localStorage.getItem("rl-md");}catch(e){}
         if(cached){const d=parseMD(cached);if(valid(d)){boot(d);return;}}
         if(location.protocol==="file:"){showNotice();return;}
