@@ -2,7 +2,6 @@
 
 > 基于官方英文速查表 **v6.2** 逐条重新翻译，覆盖全部 **619 个函数、35 个结构体、26 个颜色宏**。  
 > 原文：<https://www.raylib.com/cheatsheet/cheatsheet.html> ｜ 生成日期：2026-12-26  
-> 配套交互版（多窗口 / 深浅色 / 搜索）：`raylib_cheatsheet_zh.html`
 
 ## 命名规律速记
 
